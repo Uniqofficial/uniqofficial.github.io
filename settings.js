@@ -3,10 +3,10 @@
 // =====================================================================
 window.SHOP = {
   // Aapka WhatsApp number, country code ke saath, bina + ke. Jaise: "919876543210"
-  whatsapp: "91XXXXXXXXXX",
+  whatsapp: "919289770760",
 
   // Aapki UPI ID (business UPI best hai). Jaise: "uniq@ybl"
-  upiId: "yourname@upi",
+  upiId: "mamtabansal6156@okaxis",
   upiName: "Uniq",
 
   // UPI QR code ki photo : img folder mein "upi-qr.png" daalo, phir yahan "img/upi-qr.png" likho.
