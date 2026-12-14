@@ -313,14 +313,15 @@ function payScreen(o){
   $('#sendPaid').addEventListener('click',()=>finish(o,$('#utr').value.trim()));
 }
 function finish(o,ref){
-  const url=SHOP.orderSheetUrl||'';
-  if(!url){$('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><h2>Online orders jaldi shuru</h2><p class="msg">Abhi order nahi le paa rahe. Thodi der baad try karein.</p><button class="kb" data-close>OK</button></div>';return}
+  const url=SHOP.orderSheetUrl||'',key=SHOP.web3formsKey||'';
+  if(!url&&!key){$('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><h2>Online orders jaldi shuru</h2><p class="msg">Abhi order nahi le paa rahe. Thodi der baad try karein.</p><button class="kb" data-close>OK</button></div>';return}
   const body={id:o.id,name:o.c.name,phone:o.c.phone,address:o.c.addr+', '+o.c.city,pincode:o.c.pin,items:o.items.map(x=>x.p.n+' x'+x.q).join(', '),total:o.t.t,payment:o.cod?'COD':'UPI',ref:ref||''};
   $('#box').innerHTML='<div class="ok"><h2>Order bhej rahe hain…</h2></div>';
-  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(()=>{
+  const send=url?fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}):fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:'Uniq: naya order '+o.id+' (Rs '+o.t.t+', '+body.payment+')',from_name:'Uniq website',Order:o.id,Items:body.items,Total:'Rs '+o.t.t,Payment:body.payment+(ref?' (ref '+ref+')':''),Name:body.name,Phone:body.phone,Address:body.address,Pincode:body.pincode})}).then(r=>r.json()).then(d=>{if(!d.success)throw new Error('fail')});
+  send.then(()=>{
     try{const m=JSON.parse(localStorage.getItem('uniqOrders')||'[]');m.unshift({id:o.id,phone:o.c.phone});localStorage.setItem('uniqOrders',JSON.stringify(m.slice(0,10)))}catch(e){}
     cart={};sync();
-    $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><div class="tick">✓</div><h2>Order placed!</h2><p class="msg">Aapka order ID hai</p><div class="oid">'+o.id+'</div><p class="msg">Ise note kar lo. "Track order" mein ye ID aur apna phone number daal ke status dekh sakte ho.</p><button class="big" data-track><span>Track order</span><span>›</span></button><button class="kb" data-close>Continue shopping</button></div>';
+    $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><div class="tick">✓</div><h2>Order placed!</h2><p class="msg">Aapka order ID hai</p><div class="oid">'+o.id+'</div>'+(url?'<p class="msg">Ise note kar lo. "Track order" mein ye ID aur apna phone number daal ke status dekh sakte ho.</p><button class="big" data-track><span>Track order</span><span>›</span></button>':'<p class="msg">Ise note kar lo. Order confirm karne ke liye hum aapko jaldi call karenge.</p>')+'<button class="kb" data-close>Continue shopping</button></div>';
   }).catch(()=>{$('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><h2>Order nahi gaya</h2><p class="msg">Internet check karke dobara try karein. Cart mein items safe hain.</p><button class="kb" data-close>OK</button></div>'});
 }
 const STEPS=['New','Confirmed','Packed','Shipped','Delivered'];
@@ -366,6 +367,7 @@ let auto=setInterval(()=>step(1),4500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){clearInterval(auto);step(+b.dataset.b)}});
 dots();window.addEventListener('resize',dots);}
 sync();
+if(!SHOP.orderSheetUrl)document.querySelectorAll('[data-track]').forEach(el=>el.style.display='none');
 }
 </script>
 </body>

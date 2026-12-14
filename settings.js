@@ -20,5 +20,8 @@ window.SHOP = {
   deliveryFee: 40,
 
   // ZAROORI: Google Sheet (Apps Script) ka Web app URL. Isi mein orders aate hain aur yahin se tracking hoti hai.
-  orderSheetUrl: ""
+  orderSheetUrl: "",
+
+  // AASAAN TAREEKA: web3forms.com ki Access Key. Har order aapke email pe aayega (tracking nahi).
+  web3formsKey: ""
 };
