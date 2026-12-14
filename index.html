@@ -167,6 +167,14 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .paybox a.big,.ok a.big{text-decoration:none;display:flex}
 .paybox .kb{display:block;text-align:center;text-decoration:none;margin:10px 0}
 .qr{text-align:center;margin:14px 0}.qr img{width:200px;height:200px;object-fit:contain;border:1px solid #e5e7eb;border-radius:12px;background:#fff}.qr small{display:block;margin-top:6px;color:#555}
+.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.trk{display:flex;align-items:center;gap:6px;border:1px solid #e5e7eb;background:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+@media(max-width:700px){.trk span{display:none}}
+.oid{font-size:26px;font-weight:800;letter-spacing:2px;background:#ecfdf3;color:#0c831f;border-radius:12px;padding:10px 18px;margin:8px auto;display:inline-block}
+.ok .big{display:flex;margin:12px 0 0}
+.tbox{margin-top:14px;border:1px solid #e5e7eb;border-radius:14px;padding:14px}
+.tl{list-style:none;padding:0;margin:12px 0 0}.tl li{position:relative;padding:0 0 14px 26px;color:#9ca3af;font-weight:600}.tl li:before{content:'';position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:#e5e7eb}.tl li.on{color:#1c1c1c}.tl li.on:before{background:#0c831f}
+.tnote{background:#f4f6fb;border-radius:10px;padding:10px;margin:6px 0 0;word-break:break-word}
 </style>
 </head>
 <body>
@@ -175,6 +183,7 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.04)}
   <img src="logo2.jpg" alt="Uniq">
   <button class="loc" id="locBtn"><b>Delivery in 2-4 days</b><span id="locTxt">Check COD for your pincode ▾</span></button>
   <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search &quot;lamp&quot;, &quot;yoga mat&quot;, &quot;toys&quot;…" aria-label="Search products"></label>
+  <button class="trk" data-track aria-label="Track order">📦<span>Track order</span></button>
   <button class="cartbtn" id="openCart" aria-label="Open cart"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartTxt">My Cart</span></button>
 </div></header>
 
@@ -187,7 +196,7 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.04)}
       <div><i style="background:#fff3c4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a16207" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><span class="tx"><b>Cash on Delivery</b><span>Paas ke pincodes pe</span></span></div>
       <div><i style="background:#dff3e4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span class="tx"><b>Khud check kiya</b><span>Har product test hota hai</span></span></div>
       <div><i style="background:#e3ecff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13a3 3 0 0 1 0 6H8"/><path d="M8 6l-4 4 4 4"/></svg></i><span class="tx"><b>7-day returns</b><span>Bina sawaal-jawaab</span></span></div>
-      <div><i style="background:#ffe1d9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><span class="tx"><b>24 ghante mein dispatch</b><span>Tracking WhatsApp pe</span></span></div>
+      <div><i style="background:#ffe1d9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><span class="tx"><b>24 ghante mein dispatch</b><span>Order track karo website pe</span></span></div>
     </div>
   </div>
   <div class="browse" id="browse">
@@ -199,9 +208,9 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.04)}
 <footer><div class="wrap">
   <div><img src="logo2.jpg" alt="Uniq">Har umar ke liye useful aur trending cheezein. Pyaar se pack karke, poore India mein.</div>
   <div><b>Categories</b>Trending · Gadgets<br>Home and kitchen<br>Beauty · Kids · Fitness</div>
-  <div><b>Help</b>Track order<br>Shipping and COD<br>Returns and refunds</div>
+  <div><b>Help</b><button class="lnk" data-track>Track order</button><br>Shipping and COD<br>Returns and refunds</div>
   <div><b>We accept</b>UPI · Cards · Netbanking<br>Cash on Delivery (nearby)</div>
-</div><p class="note">Made with care in India · Order help: WhatsApp <span id="waNum"></span></p></footer>
+</div><p class="note">Made with care in India · <button class="lnk" data-track>Track your order</button></p></footer>
 
 <button class="vbar" id="vbar"><span id="vtxt"></span><span>View cart ›</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -283,7 +292,7 @@ function pinBox(){$('#box').innerHTML='<button class="x" data-close aria-label="
   $('#pf').addEventListener('submit',e=>{e.preventDefault();const v=$('#pin2').value.replace(/\D/g,'');myPin=v;if(v.length<6){$('#pm').textContent='6-digit pincode daalo.';return}$('#locTxt').textContent=v+(codOk(v)?' · COD available':' · Prepaid only');$('#pm').textContent=codOk(v)?'COD available. Delivery in 1-2 days.':'Is pincode pe online payment. Delivery in 3-5 days.'})}
 function checkout(){
   const t=totals();$('#drawer').classList.remove('on');
-  $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="ck" id="ck"><h2>Delivery details</h2><div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Phone (WhatsApp)<input name="phone" required inputmode="numeric" pattern="[0-9 +]{10,14}" autocomplete="tel"></label></div><label>Address<input name="addr" required autocomplete="street-address"></label><div class="two"><label>City<input name="city" required autocomplete="address-level2"></label><label>Pincode<input id="pin" name="pin" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" value="'+myPin+'" autocomplete="postal-code"></label></div><p class="msg" id="pinmsg">Pincode daalo, COD availability check ho jaayegi.</p><div class="pay"><label><input type="radio" name="pay" value="online" checked> UPI (GPay, PhonePe, Paytm)</label><label class="dis" id="codl"><input type="radio" name="pay" value="cod" id="cod" disabled> Cash on Delivery</label></div><button class="big" type="submit"><span>'+rs(t.t)+'</span><span>Continue ›</span></button></form>';
+  $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="ck" id="ck"><h2>Delivery details</h2><div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" required inputmode="numeric" pattern="[0-9 +]{10,14}" autocomplete="tel"></label></div><label>Address<input name="addr" required autocomplete="street-address"></label><div class="two"><label>City<input name="city" required autocomplete="address-level2"></label><label>Pincode<input id="pin" name="pin" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" value="'+myPin+'" autocomplete="postal-code"></label></div><p class="msg" id="pinmsg">Pincode daalo, COD availability check ho jaayegi.</p><div class="pay"><label><input type="radio" name="pay" value="online" checked> UPI (GPay, PhonePe, Paytm)</label><label class="dis" id="codl"><input type="radio" name="pay" value="cod" id="cod" disabled> Cash on Delivery</label></div><button class="big" type="submit"><span>'+rs(t.t)+'</span><span>Continue ›</span></button></form>';
   open($('#modal'));
   const chk=()=>{const el=$('#pin'),v=el.value.replace(/\D/g,'');el.value=v;const ok=codOk(v);$('#cod').disabled=!ok;$('#codl').classList.toggle('dis',!ok);if(!ok&&$('#cod').checked)document.querySelector('[value=online]').checked=true;$('#pinmsg').textContent=v.length<6?'Pincode daalo, COD availability check ho jaayegi.':ok?'COD available on this pincode.':'COD is pincode pe nahi hai, UPI se pay karein.'};
   $('#pin').addEventListener('input',chk);chk();
@@ -304,18 +313,38 @@ function payScreen(o){
   $('#sendPaid').addEventListener('click',()=>finish(o,$('#utr').value.trim()));
 }
 function finish(o,ref){
-  const txt=orderText(o,ref),wa0=(SHOP.whatsapp||'').replace(/\D/g,''),wa=wa0.length>=12?wa0:'';
-  if(SHOP.orderSheetUrl){try{fetch(SHOP.orderSheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:o.id,name:o.c.name,phone:o.c.phone,address:o.c.addr+', '+o.c.city,pincode:o.c.pin,items:o.items.map(x=>x.p.n+' x'+x.q).join(', '),total:o.t.t,payment:o.cod?'COD':'UPI',ref:ref||''})})}catch(e){}}
-  cart={};sync();
-  const link=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(txt):'';
-  $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><div class="tick">✓</div><h2>Bas ek step aur!</h2><p class="msg">Order '+o.id+' confirm karne ke liye WhatsApp pe bhej do. Tracking bhi wahin aayegi.</p>'+(link?'<a class="big" href="'+esc(link)+'" target="_blank" rel="noopener"><span>WhatsApp pe order bhejo</span><span>›</span></a>':'<p class="msg">(settings.js mein WhatsApp number daalna baaki hai)</p>')+'<button class="kb" data-close>Continue shopping</button></div>';
-  if(link)setTimeout(()=>{try{window.open(link,'_blank','noopener')}catch(e){}},300);
+  const url=SHOP.orderSheetUrl||'';
+  if(!url){$('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><h2>Online orders jaldi shuru</h2><p class="msg">Abhi order nahi le paa rahe. Thodi der baad try karein.</p><button class="kb" data-close>OK</button></div>';return}
+  const body={id:o.id,name:o.c.name,phone:o.c.phone,address:o.c.addr+', '+o.c.city,pincode:o.c.pin,items:o.items.map(x=>x.p.n+' x'+x.q).join(', '),total:o.t.t,payment:o.cod?'COD':'UPI',ref:ref||''};
+  $('#box').innerHTML='<div class="ok"><h2>Order bhej rahe hain…</h2></div>';
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(()=>{
+    try{const m=JSON.parse(localStorage.getItem('uniqOrders')||'[]');m.unshift({id:o.id,phone:o.c.phone});localStorage.setItem('uniqOrders',JSON.stringify(m.slice(0,10)))}catch(e){}
+    cart={};sync();
+    $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><div class="tick">✓</div><h2>Order placed!</h2><p class="msg">Aapka order ID hai</p><div class="oid">'+o.id+'</div><p class="msg">Ise note kar lo. "Track order" mein ye ID aur apna phone number daal ke status dekh sakte ho.</p><button class="big" data-track><span>Track order</span><span>›</span></button><button class="kb" data-close>Continue shopping</button></div>';
+  }).catch(()=>{$('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ok"><h2>Order nahi gaya</h2><p class="msg">Internet check karke dobara try karein. Cart mein items safe hain.</p><button class="kb" data-close>OK</button></div>'});
+}
+const STEPS=['New','Confirmed','Packed','Shipped','Delivered'];
+const STEPTXT={New:'Order mil gaya',Confirmed:'Confirm ho gaya',Packed:'Pack ho gaya',Shipped:'Raste mein hai',Delivered:'Deliver ho gaya'};
+function trackBox(){
+  let last={};try{last=(JSON.parse(localStorage.getItem('uniqOrders')||'[]')[0])||{}}catch(e){}
+  $('#box').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="ck" id="tf"><h2>Track your order</h2><label>Order ID<input id="tid" required value="'+esc(last.id||'')+'" placeholder="UQXXXXXX" autocapitalize="characters"></label><label>Phone number (jo order mein diya tha)<input id="tph" required inputmode="numeric" value="'+esc(last.phone||'')+'"></label><button class="big" type="submit"><span>Status dekho</span><span>›</span></button><div id="tres"></div></form>';
+  open($('#modal'));
+  $('#tf').addEventListener('submit',e=>{e.preventDefault();const r=$('#tres'),url=SHOP.orderSheetUrl;
+    if(!url){r.innerHTML='<p class="msg">Tracking abhi shuru nahi hui.</p>';return}
+    r.innerHTML='<p class="msg">Dhoondh rahe hain…</p>';
+    fetch(url+'?id='+encodeURIComponent($('#tid').value.trim().toUpperCase())+'&phone='+encodeURIComponent($('#tph').value.replace(/\D/g,''))).then(x=>x.json()).then(d=>{
+      if(!d.ok){r.innerHTML='<p class="msg">Ye order nahi mila. Order ID aur phone number dobara check karo.</p>';return}
+      if(d.status==='Cancelled'){r.innerHTML='<div class="tbox"><b>Order cancel ho gaya</b>'+(d.note?'<p class="msg">'+esc(d.note)+'</p>':'')+'</div>';return}
+      const i=Math.max(0,STEPS.indexOf(d.status));
+      r.innerHTML='<div class="tbox"><div class="msg">'+esc(d.items)+' · '+rs(+d.total||0)+' · '+esc(d.payment)+'</div><ol class="tl">'+STEPS.map((s2,k)=>'<li class="'+(k<=i?'on':'')+'">'+STEPTXT[s2]+'</li>').join('')+'</ol>'+(d.note?'<p class="tnote">'+esc(d.note).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+'</p>':'')+'</div>';
+    }).catch(()=>{r.innerHTML='<p class="msg">Abhi status nahi mil raha. Thodi der baad try karo.</p>'})});
 }
 $('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return home();browse('',`Results for "${e.target.value.trim()}"`,P.filter(p=>(p.n+' '+p.sz+' '+C.find(c=>c.id===p.c).n).toLowerCase().includes(v)))});
 document.addEventListener('click',e=>{
   if(e.target.id==='scrim')return close();
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-close'))return close();
+  if(b.hasAttribute('data-track'))return trackBox();
   if(b.dataset.q){const id=b.dataset.q,d=+b.dataset.d;cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0){const t=$('#toast');t.textContent=by(id).n+' cart mein add ho gaya';t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),1600);const cb=$('#openCart');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}return sync()}
   if(b.dataset.view)return view(b.dataset.view);
   if(b.dataset.cat)return browse(b.dataset.cat);
@@ -337,7 +366,6 @@ let auto=setInterval(()=>step(1),4500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){clearInterval(auto);step(+b.dataset.b)}});
 dots();window.addEventListener('resize',dots);}
 sync();
-{const w=(SHOP.whatsapp||'').replace(/\D/g,'');const el=$('#waNum');if(el)el.innerHTML=w.length>=12?'<a href="https://wa.me/'+w+'">+'+w+'</a>':'';}
 }
 </script>
 </body>

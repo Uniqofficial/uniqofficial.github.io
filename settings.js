@@ -2,9 +2,6 @@
 //  UNIQ STORE SETTINGS  (sirf "..." ke andar wali cheezein badlo)
 // =====================================================================
 window.SHOP = {
-  // Aapka WhatsApp number, country code ke saath, bina + ke. Jaise: "919876543210"
-  whatsapp: "919289770760",
-
   // Aapki UPI ID (business UPI best hai). Jaise: "uniq@ybl"
   upiId: "mamtabansal6156@okaxis",
   upiName: "Uniq",
@@ -22,6 +19,6 @@ window.SHOP = {
   freeDeliveryAbove: 499,
   deliveryFee: 40,
 
-  // Google Sheet mein orders save karne ka link (guide dekho). Abhi "" rakho.
+  // ZAROORI: Google Sheet (Apps Script) ka Web app URL. Isi mein orders aate hain aur yahin se tracking hoti hai.
   orderSheetUrl: ""
 };
