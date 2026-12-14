@@ -213,8 +213,7 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.04)}
 </aside>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 
-<script src="settings.js"></script>
-<script src="products.js"></script>
+<script>{const t=Math.floor(Date.now()/60000);document.write('<script src="settings.js?t='+t+'"><\/script><script src="products.js?t='+t+'"><\/script>')}</script>
 <script>
 {
 const C=[
