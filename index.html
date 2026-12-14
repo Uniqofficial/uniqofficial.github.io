@@ -305,7 +305,7 @@ function payScreen(o){
   $('#sendPaid').addEventListener('click',()=>finish(o,$('#utr').value.trim()));
 }
 function finish(o,ref){
-  const txt=orderText(o,ref),wa=(SHOP.whatsapp||'').replace(/\D/g,'');
+  const txt=orderText(o,ref),wa0=(SHOP.whatsapp||'').replace(/\D/g,''),wa=wa0.length>=12?wa0:'';
   if(SHOP.orderSheetUrl){try{fetch(SHOP.orderSheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:o.id,name:o.c.name,phone:o.c.phone,address:o.c.addr+', '+o.c.city,pincode:o.c.pin,items:o.items.map(x=>x.p.n+' x'+x.q).join(', '),total:o.t.t,payment:o.cod?'COD':'UPI',ref:ref||''})})}catch(e){}}
   cart={};sync();
   const link=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(txt):'';
@@ -338,7 +338,7 @@ let auto=setInterval(()=>step(1),4500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){clearInterval(auto);step(+b.dataset.b)}});
 dots();window.addEventListener('resize',dots);}
 sync();
-{const w=(SHOP.whatsapp||'').replace(/\D/g,'');const el=$('#waNum');if(el)el.innerHTML=w?'<a href="https://wa.me/'+w+'">+'+w+'</a>':'';}
+{const w=(SHOP.whatsapp||'').replace(/\D/g,'');const el=$('#waNum');if(el)el.innerHTML=w.length>=12?'<a href="https://wa.me/'+w+'">+'+w+'</a>':'';}
 }
 </script>
 </body>
